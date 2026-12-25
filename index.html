@@ -57,9 +57,10 @@
             background-size: 32px 32px;
             color: var(--text-main);
             line-height: 1.6;
-            padding: 28px 16px 48px;
+            padding: 24px 16px 48px;
             min-height: 100vh;
             position: relative;
+            overflow-x: hidden;
         }
 
         /* Efek Cahaya Ambient */
@@ -79,7 +80,7 @@
             max-width: 860px;
             margin: 0 auto;
             position: relative;
-            z-index: 1;
+            z-index: 2;
         }
 
         /* Top Bar untuk Tombol Tema */
@@ -87,20 +88,31 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             margin-bottom: 16px;
+            width: 100%;
+            position: relative;
+            z-index: 20;
         }
 
         .status-indicator {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--text-muted);
             background: var(--bg-card);
-            padding: 6px 14px;
+            padding: 6px 12px;
             border-radius: 99px;
             border: 1px solid var(--border-subtle);
+            min-width: 0;
+        }
+
+        .status-text {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .status-dot {
@@ -109,24 +121,29 @@
             border-radius: 50%;
             background-color: #10b981;
             box-shadow: 0 0 8px #10b981;
+            flex-shrink: 0;
         }
 
         .theme-toggle {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            gap: 6px;
             background: var(--bg-card);
             color: var(--text-main);
-            border: 1px solid var(--border-color);
-            padding: 7px 15px;
+            border: 1.5px solid var(--border-color);
+            padding: 7px 14px;
             border-radius: 99px;
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-size: 0.82rem;
+            font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            flex-shrink: 0;
+            white-space: nowrap;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .theme-toggle:hover {
+        .theme-toggle:hover, .theme-toggle:active {
             border-color: var(--primary);
             color: var(--primary);
         }
@@ -134,9 +151,10 @@
         .theme-toggle svg {
             width: 16px;
             height: 16px;
-            stroke: currentColor;
+            stroke: var(--primary);
             fill: none;
-            stroke-width: 2;
+            stroke-width: 2.2;
+            flex-shrink: 0;
         }
 
         /* Kartu Utama */
@@ -146,6 +164,8 @@
             border-radius: 22px;
             box-shadow: var(--shadow);
             overflow: hidden;
+            position: relative;
+            z-index: 1;
         }
 
         /* Garis Gradien Atas */
@@ -429,7 +449,18 @@
         /* Responsif Mobile */
         @media (max-width: 720px) {
             body {
-                padding: 16px 12px 32px;
+                padding: 14px 12px 32px;
+            }
+            .top-controls {
+                margin-bottom: 12px;
+            }
+            .status-indicator {
+                font-size: 0.75rem;
+                padding: 6px 10px;
+            }
+            .theme-toggle {
+                padding: 6px 12px;
+                font-size: 0.78rem;
             }
             .hero {
                 flex-direction: column;
@@ -458,15 +489,15 @@
         <div class="top-controls">
             <div class="status-indicator">
                 <span class="status-dot"></span>
-                <span>Available for Network Projects</span>
+                <span class="status-text">Available for Projects</span>
             </div>
 
-            <button class="theme-toggle" id="themeBtn" aria-label="Ganti Tema">
-                <!-- Ikon Bulan (untuk beralih ke Dark Mode) -->
+            <button type="button" class="theme-toggle" id="themeBtn" aria-label="Ganti Tema">
+                <!-- Ikon Bulan -->
                 <svg id="iconMoon" viewBox="0 0 24 24">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
-                <!-- Ikon Matahari (untuk beralih ke Light Mode) -->
+                <!-- Ikon Matahari -->
                 <svg id="iconSun" viewBox="0 0 24 24" style="display:none;">
                     <circle cx="12" cy="12" r="5"></circle>
                     <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -629,38 +660,46 @@
     </div>
 
     <script>
-        const htmlEl = document.documentElement;
-        const themeBtn = document.getElementById('themeBtn');
-        const themeLabel = document.getElementById('themeLabel');
-        const iconMoon = document.getElementById('iconMoon');
-        const iconSun = document.getElementById('iconSun');
+        (function() {
+            var htmlEl = document.documentElement;
+            var themeBtn = document.getElementById('themeBtn');
+            var themeLabel = document.getElementById('themeLabel');
+            var iconMoon = document.getElementById('iconMoon');
+            var iconSun = document.getElementById('iconSun');
 
-        function applyTheme(theme) {
-            htmlEl.setAttribute('data-theme', theme);
-            localStorage.setItem('mamet-cv-theme', theme);
-            if (theme === 'dark') {
-                themeLabel.textContent = 'Mode Terang';
-                iconMoon.style.display = 'none';
-                iconSun.style.display = 'block';
-            } else {
-                themeLabel.textContent = 'Mode Gelap';
-                iconMoon.style.display = 'block';
-                iconSun.style.display = 'none';
+            function applyTheme(theme) {
+                htmlEl.setAttribute('data-theme', theme);
+                try {
+                    localStorage.setItem('mamet-cv-theme', theme);
+                } catch (e) {}
+
+                if (theme === 'dark') {
+                    themeLabel.textContent = 'Mode Terang';
+                    iconMoon.style.display = 'none';
+                    iconSun.style.display = 'block';
+                } else {
+                    themeLabel.textContent = 'Mode Gelap';
+                    iconMoon.style.display = 'block';
+                    iconSun.style.display = 'none';
+                }
             }
-        }
 
-        // Cek preferensi tersimpan atau sistem perangkat
-        const savedTheme = localStorage.getItem('mamet-cv-theme');
-        if (savedTheme) {
-            applyTheme(savedTheme);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            applyTheme('dark');
-        }
+            var savedTheme = null;
+            try {
+                savedTheme = localStorage.getItem('mamet-cv-theme');
+            } catch (e) {}
 
-        themeBtn.addEventListener('click', () => {
-            const currentTheme = htmlEl.getAttribute('data-theme');
-            applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-        });
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                applyTheme('dark');
+            }
+
+            themeBtn.addEventListener('click', function() {
+                var currentTheme = htmlEl.getAttribute('data-theme');
+                applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+            });
+        })();
     </script>
 </body>
 </html>
