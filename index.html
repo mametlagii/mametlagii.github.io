@@ -1,10 +1,27 @@
-<!DOCTYPE html>
-<html lang="id" data-theme="light">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biodata & CV - Mamet | Network Engineer</title>
-    <style>
+---
+layout: default
+title: Tulisan
+---
+<section class="intro">
+  <p class="eyebrow">Blog pribadi</p>
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.description }}</p>
+</section>
+
+<section class="post-list" aria-label="Daftar tulisan">
+  {% for post in site.posts %}
+    <article class="post-card">
+      <p class="post-meta">{{ post.date | date: "%-d %B %Y" }}</p>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      {% if post.excerpt %}
+        <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
+      {% endif %}
+      <a class="read-more" href="{{ post.url | relative_url }}">Baca tulisan →</a>
+    </article>
+  {% else %}
+    <p>Belum ada tulisan.</p>
+  {% endfor %}
+</section>
         /* Variabel Tema Terang (Default) */
         :root, [data-theme="light"] {
             --bg-page: #f0f4f8;

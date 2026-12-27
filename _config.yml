@@ -1,0 +1,13 @@
+title: Mamet
+description: Catatan tentang jaringan, teknologi, dan hal-hal yang sedang dipelajari.
+url: "https://mametlagii.github.io"
+baseurl: ""
+
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - home.html
+  - indexxx.html
