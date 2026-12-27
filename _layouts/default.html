@@ -5,23 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
     <meta name="description" content="{{ page.description | default: site.description }}">
+    <meta name="theme-color" content="#f5f2eb">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   </head>
   <body>
+    <a class="skip-link" href="#main">Langsung ke konten</a>
     <header class="site-header">
-      <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — beranda">
+        <span class="brand-mark" aria-hidden="true">r.</span>
+        <span class="brand-name">{{ site.title }}<small>JURNAL DIGITAL</small></span>
+      </a>
       <nav aria-label="Navigasi utama">
-        <a href="{{ '/' | relative_url }}">Tulisan</a>
+        <a href="{{ '/' | relative_url }}">Jurnal</a>
         <a href="{{ '/tentang/' | relative_url }}">Tentang</a>
+        <span class="nav-index">ID—001</span>
       </nav>
     </header>
 
-    <main>
+    <main id="main">
       {{ content }}
     </main>
 
     <footer class="site-footer">
-      <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</p>
+      <a class="footer-brand" href="{{ '/' | relative_url }}">{{ site.title }}<span>®</span></a>
+      <p>Dirancang untuk membaca pelan-pelan. &copy; {{ site.time | date: '%Y' }}</p>
+      <a class="back-top" href="#main">Kembali ke atas ↑</a>
     </footer>
   </body>
 </html>

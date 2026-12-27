@@ -1,10 +1,11 @@
-title: Mamet
-description: Catatan tentang jaringan, teknologi, dan hal-hal yang sedang dipelajari.
+title: Ruang Sela
+description: Catatan tentang teknologi, proses kreatif, dan hal-hal sederhana yang membuat kita penasaran.
 url: "https://mametlagii.github.io"
 baseurl: ""
 
 markdown: kramdown
 permalink: /:year/:month/:day/:title/
+excerpt_separator: "<!--more-->"
 
 exclude:
   - Gemfile
