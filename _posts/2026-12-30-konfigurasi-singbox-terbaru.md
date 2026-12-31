@@ -4,7 +4,7 @@ title: "Konfiguras singbox terbaru"
 description: "Contoh penerapan konfigurasi singbox di versi terbaru."
 category: "Network"
 reading_time: "4 menit"
-art: "network"
+art: "art-notes"
 ---
 <!--Judul yang disarankan: Konfigurasi Sing-box Terbaru: Panduan Setup TUN Mode, DNS DoH, dan Load Balancing-->
 
