@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Konfiguras singbox terbaru"
+title: "Konfigurasi singbox terbaru"
 description: "Contoh penerapan konfigurasi singbox di versi terbaru."
 category: "Network"
 reading_time: "4 menit"
