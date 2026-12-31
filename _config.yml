@@ -1,4 +1,4 @@
-title: Ruang Sela
+title: Mamet Zeroshell
 description: Catatan tentang teknologi, proses kreatif, dan hal-hal sederhana yang membuat kita penasaran.
 url: "https://mametlagii.github.io"
 baseurl: ""
@@ -10,5 +10,3 @@ excerpt_separator: "<!--more-->"
 exclude:
   - Gemfile
   - Gemfile.lock
-  - home.html
-  - indexxx.html
