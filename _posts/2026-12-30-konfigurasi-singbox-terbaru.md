@@ -1,3 +1,11 @@
+---
+layout: post
+title: "Konfiguras singbox terbaru"
+description: "Contoh penerapan konfigurasi singbox di versi terbaru."
+category: "Network"
+reading_time: "4 menit"
+art: "network"
+---
 <!--Judul yang disarankan: Konfigurasi Sing-box Terbaru: Panduan Setup TUN Mode, DNS DoH, dan Load Balancing-->
 
 <div style="font-family: inherit; line-height: 1.75;">
