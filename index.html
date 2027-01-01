@@ -15,6 +15,8 @@
       --accent-hover: #0369a1;
       --accent-soft: #e0f2fe;
       --border-color: #e2e8f0;
+      --btn-secondary-bg: #f1f5f9;
+      --btn-secondary-hover: #e2e8f0;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
     }
 
@@ -29,6 +31,8 @@
         --accent-hover: #7dd3fc;
         --accent-soft: rgba(56, 189, 248, 0.15);
         --border-color: #334155;
+        --btn-secondary-bg: #0f172a;
+        --btn-secondary-hover: #334155;
         --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
       }
     }
@@ -43,6 +47,8 @@
       --accent-hover: #7dd3fc;
       --accent-soft: rgba(56, 189, 248, 0.15);
       --border-color: #334155;
+      --btn-secondary-bg: #0f172a;
+      --btn-secondary-hover: #334155;
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
     }
 
@@ -200,15 +206,13 @@
       color: var(--accent-color);
     }
 
-    /* Kontak CTA */
+    /* Kontak & Tautan */
     .contact-section {
       margin-top: 2rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--border-color);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 1rem;
     }
 
@@ -217,40 +221,65 @@
       color: var(--text-secondary);
     }
 
-    .email-btn {
+    .links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .action-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background-color: var(--accent-color);
-      color: #ffffff;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.7rem 1.25rem;
+      font-size: 0.92rem;
+      padding: 0.65rem 1.15rem;
       border-radius: 10px;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
     }
 
-    [data-theme="dark"] .email-btn,
-    .dark-mode .email-btn {
+    .action-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Tombol Utama (Email) */
+    .btn-primary {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      border: 1px solid transparent;
+    }
+
+    [data-theme="dark"] .btn-primary,
+    .dark-mode .btn-primary {
       color: #0f172a;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .email-btn {
+      :root:not([data-theme="light"]) .btn-primary {
         color: #0f172a;
       }
     }
 
-    .email-btn:hover {
+    .btn-primary:hover {
       background-color: var(--accent-hover);
       transform: translateY(-1px);
     }
 
-    .email-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
+    /* Tombol Sekunder (Blog & GitHub) */
+    .btn-secondary {
+      background-color: var(--btn-secondary-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--btn-secondary-hover);
+      border-color: var(--accent-color);
+      transform: translateY(-1px);
     }
 
     /* Responsif Mobile */
@@ -263,12 +292,11 @@
         font-size: 1.65rem;
       }
 
-      .contact-section {
+      .links-grid {
         flex-direction: column;
-        align-items: flex-start;
       }
 
-      .email-btn {
+      .action-btn {
         width: 100%;
         justify-content: center;
       }
@@ -298,7 +326,7 @@
         Halo! Saya <strong>Mamet Zeroshell</strong>, seorang praktisi di bidang infrastruktur jaringan komputer dan telekomunikasi yang berfokus sebagai <strong>Network Engineer</strong> sekaligus <strong>Wireless Network / RF Engineer</strong>.
       </p>
       <p>
-        Sehari-hari saya menangani perancangan arsitektur jaringan, konfigurasi <em>routing &amp; switching</em>, manajemen trafik, hingga implementasi serta optimasi sistem transmisi nirkabel (<em>wireless</em>, <em>microwave</em>, dan frekuensi radio/RF). Melalui ruang ini, saya mendokumentasikan catatan teknis, konfigurasi lapangan, dan berbagai materi pembelajaran seputar dunia jaringan.
+        Sehari-hari saya menangani perancangan arsitektur jaringan, konfigurasi <em>routing &amp; switching</em>, manajemen trafik, hingga implementasi serta optimasi sistem transmisi nirkabel (<em>wireless</em>, <em>microwave</em>, dan frekuensi radio/RF). Melalui blog dan repositori terbuka, saya mendokumentasikan catatan teknis, konfigurasi lapangan, dan proyek seputar dunia jaringan.
       </p>
     </section>
 
@@ -316,28 +344,17 @@
 
     <footer class="contact-section">
       <div class="contact-text">
-        Ingin berdiskusi teknis atau menjalin kerja sama?
+        Terhubung, baca catatan teknis, atau lihat repositori saya:
       </div>
-      <a href="mailto:mail@mamet.my.id" class="email-btn">
-        <svg viewBox="0 0 24 24">
-          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-        </svg>
-        mail@mamet.my.id
-      </a>
-    </footer>
-  </main>
+      <div class="links-grid">
+        <!-- Email -->
+        <a href="mailto:mail@mamet.my.id" class="action-btn btn-primary">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          mail@mamet.my.id
+        </a>
 
-  <script>
-    const toggleBtn = document.getElementById('themeToggle');
-    const htmlEl = document.documentElement;
-
-    toggleBtn.addEventListener('click', () => {
-      const isDark = htmlEl.getAttribute('data-theme') === 'dark' ||
-        (!htmlEl.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-
-      htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    });
-  </script>
-
-</body>
-</html>
+        <!-- Blog -->
+        <a href="https://www.mamet.my.id" target="_blank" rel="noopener noreferrer" class="action-btn btn-secondary">
+          <svg viewBox="0 0 24 24">
