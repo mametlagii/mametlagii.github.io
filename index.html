@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Saya - Mamet Zeroshell</title>
+  <style>
+    /* Variabel Warna Tema Terang (Default) */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-color: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --border-color: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Otomatis mengikuti pengaturan Dark Mode perangkat/browser */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #0b1120;
+        --bg-card: #1e293b;
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --accent-color: #38bdf8;
+        --accent-hover: #7dd3fc;
+        --accent-soft: rgba(56, 189, 248, 0.15);
+        --border-color: #334155;
+        --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    /* Dukungan jika tema Blogger/Manual menggunakan atribut data-theme="dark" atau class="dark" */
+    [data-theme="dark"], .dark-mode {
+      --bg-page: #0b1120;
+      --bg-card: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-color: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --border-color: #334155;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .about-container {
+      width: 100%;
+      max-width: 720px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Tombol Ganti Tema */
+    .theme-toggle {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: var(--accent-soft);
+      color: var(--accent-color);
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.08);
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Bagian Profil Atas */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      padding-right: 2.5rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-color);
+      background-color: var(--accent-soft);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-color);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .role-subtitle {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Deskripsi */
+    .bio-section p {
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+      font-size: 1rem;
+    }
+
+    .bio-section strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Keahlian / Tags */
+    .skills-section {
+      margin: 1.75rem 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+
+    .tags-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tag {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    /* Kontak CTA */
+    .contact-section {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .contact-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--accent-color);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    [data-theme="dark"] .email-btn,
+    .dark-mode .email-btn {
+      color: #0f172a;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .email-btn {
+        color: #0f172a;
+      }
+    }
+
+    .email-btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .email-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Responsif Mobile */
+    @media (max-width: 600px) {
+      .about-container {
+        padding: 1.75rem 1.25rem;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      .contact-section {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .email-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="about-container">
+    <!-- Tombol Switch Tema Terang/Gelap -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Ganti Tema Warna" title="Ganti Tema Terang/Gelap">
+      <svg id="themeIcon" viewBox="0 0 24 24">
+        <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+      </svg>
+    </button>
+
+    <header class="profile-header">
+      <span class="status-badge">
+        <span class="status-dot"></span> Profil &amp; Dokumentasi Teknis
+      </span>
+      <h1>Mamet Zeroshell</h1>
+      <p class="role-subtitle">Network Engineer &bull; Wireless Network &amp; RF Engineer</p>
+    </header>
+
+    <section class="bio-section">
+      <p>
+        Halo! Saya <strong>Mamet Zeroshell</strong>, seorang praktisi di bidang infrastruktur jaringan komputer dan telekomunikasi yang berfokus sebagai <strong>Network Engineer</strong> sekaligus <strong>Wireless Network / RF Engineer</strong>.
+      </p>
+      <p>
+        Sehari-hari saya menangani perancangan arsitektur jaringan, konfigurasi <em>routing &amp; switching</em>, manajemen trafik, hingga implementasi serta optimasi sistem transmisi nirkabel (<em>wireless</em>, <em>microwave</em>, dan frekuensi radio/RF). Melalui ruang ini, saya mendokumentasikan catatan teknis, konfigurasi lapangan, dan berbagai materi pembelajaran seputar dunia jaringan.
+      </p>
+    </section>
+
+    <section class="skills-section">
+      <span class="section-label">Fokus &amp; Bidang Keahlian</span>
+      <div class="tags-wrapper">
+        <span class="skill-tag">Network Engineering</span>
+        <span class="skill-tag">Wireless &amp; RF Planning</span>
+        <span class="skill-tag">Microwave Transmission</span>
+        <span class="skill-tag">Routing &amp; Switching</span>
+        <span class="skill-tag">VPN &amp; Tunneling</span>
+        <span class="skill-tag">Network Optimization</span>
+      </div>
+    </section>
+
+    <footer class="contact-section">
+      <div class="contact-text">
+        Ingin berdiskusi teknis atau menjalin kerja sama?
+      </div>
+      <a href="mailto:mail@mamet.my.id" class="email-btn">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        mail@mamet.my.id
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark' ||
+        (!htmlEl.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+      htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+  </script>
+
+</body>
+</html>
